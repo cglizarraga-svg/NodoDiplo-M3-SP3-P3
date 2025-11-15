@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dashboard de Superhéroes</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #eef1f5;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .boton-agregar {
+      display: block;
+      width: 200px;
+      margin: 10px auto 20px auto;
+      padding: 10px;
+      background: #007bff;
+      color: white;
+      text-align: center;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: bold;
+    }
+
+    .boton-agregar:hover {
+      background: #0056b3;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    th {
+      background: #007bff;
+      color: white;
+      padding: 12px;
+    }
+
+    td {
+      padding: 10px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    tr:hover {
+      background: #f7f7f7;
+    }
+
+    .boton-editar, .boton-eliminar {
+      padding: 6px 10px;
+      border-radius: 4px;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .boton-editar {
+      background: #28a745;
+      color: white;
+    }
+
+    .boton-eliminar {
+      background: #dc3545;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    .acciones {
+      display: flex;
+      gap: 10px;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <h1>Dashboard de Superhéroes</h1>
+
+  <a href="/api/heroes/agregar" class="boton-agregar">+ Agregar Superhéroe</a>
+
+  <% if (heroes && heroes.length > 0) { %>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Nombre Real</th>
+          <th>Edad</th>
+          <th>Planeta</th>
+          <th>Poderes</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <% heroes.forEach(hero => { %>
+          <tr>
+            <td><%= hero.nombreSuperHeroe %></td>
+            <td><%= hero.nombreReal %></td>
+            <td><%= hero.edad %></td>
+            <td><%= hero.planetaOrigen %></td>
+            <td><%= hero.poderes.join(", ") %></td>
+
+            <td class="acciones">
+
+              <!-- EDITAR -->
+              <a href="/api/heroes/<%= hero._id %>/editar" class="boton-editar">Editar</a>
+
+              <!-- ELIMINAR -->
+              <form action="/api/heroes/<%= hero._id %>?_method=DELETE" method="POST">
+                <button 
+                  type="submit" 
+                  class="boton-eliminar"
+                  onclick="return confirm('¿Seguro que deseas eliminar a <%= hero.nombreSuperHeroe %>?')">
+                  Eliminar
+                </button>
+              </form>
+
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+
+    </table>
+
+  <% } else { %>
+
+    <p style="text-align:center; font-size:18px; margin-top:20px;">
+      No hay superhéroes registrados.
+    </p>
+
+  <% } %>
+
+</body>
+</html>

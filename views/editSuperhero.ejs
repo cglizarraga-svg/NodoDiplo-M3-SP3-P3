@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Editar Superhéroe</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #eef1f5;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    form {
+      max-width: 500px;
+      margin: auto;
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px #bbb;
+    }
+
+    label {
+      margin-top: 12px;
+      font-weight: bold;
+      display: block;
+    }
+
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 20px;
+      padding: 10px;
+      border: none;
+      background-color: #28a745;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background-color: #1e7e34;
+    }
+
+    .volver {
+      display: block;
+      text-align: center;
+      margin-top: 15px;
+      color: #007bff;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <h1>Editar Superhéroe</h1>
+
+  <form action="/api/heroes/<%= hero._id %>/editar?_method=PUT" method="POST">
+
+    <label>Nombre del Superhéroe:</label>
+    <input type="text" name="nombreSuperHeroe" value="<%= hero.nombreSuperHeroe %>" required>
+
+    <label>Nombre Real:</label>
+    <input type="text" name="nombreReal" value="<%= hero.nombreReal %>" required>
+
+    <label>Edad:</label>
+    <input type="number" name="edad" value="<%= hero.edad %>" required>
+
+    <label>Planeta de Origen:</label>
+    <input type="text" name="planetaOrigen" value="<%= hero.planetaOrigen %>">
+
+    <label>Debilidad:</label>
+    <input type="text" name="debilidad" value="<%= hero.debilidad %>">
+
+    <label>Poderes (separados por comas):</label>
+    <input type="text" name="poderes" value="<%= hero.poderes.join(', ') %>">
+
+    <label>Aliados (separados por comas):</label>
+    <input type="text" name="aliados" value="<%= hero.aliados.join(', ') %>">
+
+    <label>Enemigos (separados por comas):</label>
+    <input type="text" name="enemigos" value="<%= hero.enemigos.join(', ') %>">
+
+    <button type="submit">Guardar cambios</button>
+
+  </form>
+
+  <a href="/api/heroes/dashboard" class="volver">Volver al Dashboard</a>
+
+</body>
+</html>
